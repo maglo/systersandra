@@ -46,3 +46,15 @@ document.getElementById('signup').addEventListener('submit', (e) => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Foton: laddas bara om filen finns, annars behålls illustrationen
+document.querySelectorAll('[data-photo]').forEach((el) => {
+  const img = new Image();
+  img.onload = () => {
+    el.style.backgroundImage = `url("${el.dataset.photo}")`;
+    el.classList.add('has-img');
+    el.closest('.card')?.classList.add('has-img');
+    if (el.classList.contains('hero-photo')) el.closest('.hero').classList.add('has-photo');
+  };
+  img.src = el.dataset.photo;
+});

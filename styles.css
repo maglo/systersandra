@@ -344,3 +344,74 @@ p { margin: 0 0 1em; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Foton – läggs i mappen bilder/. Saknas en bild syns
+   illustrationen/färgen som förut (se script.js).
+   ========================================================= */
+[data-photo] { background-size: cover; background-position: center; }
+
+/* Hero: fotot fyller bakgrunden, tonas mot sand till vänster */
+.hero-photo {
+  position: absolute; inset: 0; z-index: -1;
+  opacity: 0; transition: opacity 1.6s var(--ease);
+}
+.hero-photo.has-img { opacity: 1; }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, var(--sand) 0%, rgba(244,239,230,.92) 32%, rgba(244,239,230,.35) 62%, rgba(244,239,230,0) 85%),
+    linear-gradient(0deg, var(--sand) 0%, rgba(244,239,230,0) 22%);
+}
+.hero.has-photo .hero-bg { opacity: .55; }
+.hero.has-photo .breath-circle {
+  border-color: rgba(255,253,249,.6);
+  background: radial-gradient(circle at 35% 30%, rgba(255,253,249,.35), rgba(255,253,249,.05) 70%);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.hero.has-photo .breath-circle::before { border-color: rgba(255,253,249,.4); }
+.hero.has-photo .breath-circle::after  { border-color: rgba(255,253,249,.25); }
+.hero.has-photo .breath-label { color: var(--white); text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+
+/* Om: fotot i valvet */
+.arch { position: relative; }
+.arch-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+.arch-photo.has-img { opacity: 1; }
+
+/* Kort: foto överst, ikonen sitter på kanten */
+.card-photo { display: none; }
+.card.has-img .card-photo {
+  display: block;
+  margin: -2rem -1.75rem 0;
+  aspect-ratio: 4 / 3;
+  transition: transform 1s var(--ease);
+}
+.card.has-img { padding-top: 2rem; }
+.card.has-img::before { display: none; }
+.card.has-img .card-icon {
+  position: relative; margin-top: -28px; margin-bottom: 1.1rem;
+  background: var(--sand);
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,.35);
+}
+.card.has-img .card-icon::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.card.has-img:hover .card-photo { transform: scale(1.04); }
+.card.has-img { isolation: isolate; }
+.card.has-img .card-photo { position: relative; z-index: -1; }
+
+/* Filosofi & kontakt: foto som tonad bakgrund */
+.section-photo {
+  position: absolute; inset: 0; z-index: 0;
+  opacity: 0; transition: opacity 1.4s var(--ease);
+  mix-blend-mode: luminosity;
+}
+.section-photo.has-img { opacity: .28; }
+.philosophy > .container, .contact-inner > :not(.section-photo) { position: relative; z-index: 1; }
+
+@media (max-width: 800px) {
+  .hero-photo::after {
+    background: linear-gradient(0deg, var(--sand) 18%, rgba(244,239,230,.88) 55%, rgba(244,239,230,.55) 100%);
+  }
+}
