@@ -415,3 +415,4 @@ p { margin: 0 0 1em; }
     background: linear-gradient(0deg, var(--sand) 18%, rgba(244,239,230,.88) 55%, rgba(244,239,230,.55) 100%);
   }
 }
+.philosophy .section-photo.has-img { opacity: .2; }
