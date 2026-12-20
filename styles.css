@@ -416,3 +416,14 @@ p { margin: 0 0 1em; }
   }
 }
 .philosophy .section-photo.has-img { opacity: .2; }
+
+/* Mobil: visa hero-fotot, texten nere på en tonad yta */
+@media (max-width: 800px) {
+  .hero.has-photo { min-height: auto; padding-top: 52svh; padding-bottom: 3.5rem; }
+  .hero-photo { bottom: auto; height: 58svh; background-position: 92% center; }
+  .hero-photo::after {
+    background: linear-gradient(0deg, var(--sand) 0%, rgba(244,239,230,0) 35%);
+  }
+  .hero.has-photo .hero-bg { opacity: 0; }
+  .breath, .scroll-hint { display: none; }
+}
